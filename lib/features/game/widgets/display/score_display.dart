@@ -48,6 +48,16 @@ class ScoreDisplay extends GameUiComponent{
               fontWeight: FontWeight.bold,
             ),
           ),
+          if(state.isPlaying)...[
+            const SizedBox(height: 8,),
+            Text(
+              'Accuracy: ${state.totalTargets>0? ((state.targetsHit/state.totalTargets)*100).toInt():0}%',
+              style: TextStyle(
+                color: Colors.brown,
+                fontSize: 10
+              ),
+            )
+          ]
         ]
       ));
   }

@@ -21,7 +21,7 @@
     const LifeAction(this.change);
 
     @override 
-    String get actionName=> change > 0? 'Life +1': 'Life -1';
+    String get actionName=> change > 0? 'Life + 1': 'Life - 1';
 
     @override
     String get actionType=> change >0 ? 'gain_life': 'lose_life';

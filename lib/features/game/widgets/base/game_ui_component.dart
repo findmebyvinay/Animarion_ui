@@ -11,23 +11,20 @@ abstract class GameUiComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<GameBloc,GameBlocState>(
-      builder: (context,state){
-        GameState gameState;
-
-        if(state is GameLoading){
-          gameState=state.gameState;
+    return BlocSelector<GameBloc,GameBlocState,GameState>(
+      selector:(blocState){
+        if(blocState is GameLoading){
+          return blocState.gameState;
         }
-        else if(state is GameOver){
-          gameState=state.gameState;
+       else if(blocState is GameOver){
+          return blocState.gameState;
         }
-        else if(state is GamePausedState){
-          gameState=state.gameState;
+        else if(blocState is GamePausedState){
+          return blocState.gameState;
         }
-        else{
-          gameState= const GameState();
-        }
-        return buildContent(context, gameState);
-      });
+        return const GameState();
+      } ,
+      builder: (context,gameState)=> buildContent(context, gameState), 
+      );
   }
 }
